@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Avi Gupta | Engineering, AI and Science Portfolio</title>
+  <meta name="description" content="Portfolio of Avi Gupta, an MSME student at IIT Hyderabad working on software, AI, scientific computing and semiconductor materials.">
+  <meta name="author" content="Avi Gupta">
+  <meta name="theme-color" content="#080B12">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Avi Gupta | Portfolio">
+  <meta property="og:description" content="Building at the intersection of Engineering, AI and Science.">
+  <!-- After deploying, add: <link rel="canonical" href="https://YOUR-SITE-URL/"> -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23080B12'/><circle cx='16' cy='16' r='7' fill='%233B82F6'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <a class="brand" href="#top">Avi Gupta</a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button>
+    <nav aria-label="Main">
+      <ul id="links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <canvas id="lattice" aria-hidden="true"></canvas>
+      <div class="wrap">
+        <p class="name">Avi Gupta</p>
+        <h1 id="hero-title">Building at the intersection of Engineering, AI &amp; Science.</h1>
+        <p class="lead">MSME Student at IIT Hyderabad | Developer | Engineering Enthusiast.</p>
+        <div class="actions">
+          <a class="btn primary" href="#projects">Explore Projects</a>
+          <a class="btn" data-link="github">GitHub</a>
+          <a class="btn" href="#contact">Contact Me</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="wrap split">
+      <h2>About</h2>
+      <p class="big">I’m a first-year engineering student interested in semiconductor materials, AI/ML, scientific computing and software development. I like projects where code meets the physical world.</p>
+    </section>
+
+    <section id="projects" class="wrap">
+      <h2>Featured projects</h2>
+
+      <article class="project featured">
+        <div class="shot">KAIRO screenshot</div>
+        <div>
+          <p class="status live">In development</p>
+          <h3>KAIRO</h3>
+          <p>A local-first multimodal personal AI assistant built in Python, with voice interaction, desktop automation, system monitoring, timers and an evolving local AI architecture.</p>
+          <ul class="tags"><li>Python</li><li>Local AI</li><li>Voice</li><li>Automation</li></ul>
+          <a class="repo" data-link="kairo">KAIRO on GitHub</a>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="shot">SpectraGap screenshot</div>
+        <div>
+          <p class="status live">Ongoing project</p>
+          <h3>SpectraGap</h3>
+          <p>A semiconductor bandgap spectrometer project focused on optical characterization and materials science.</p>
+          <ul class="tags"><li>Semiconductors</li><li>Optics</li><li>Materials science</li></ul>
+          <a class="repo" data-link="spectragap">SpectraGap on GitHub</a>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="shot">Beam analyzer screenshot</div>
+        <div>
+          <p class="status">Status to be added</p>
+          <h3>Beam Deflection Analyzer</h3>
+          <p>A scientific computing tool for analyzing beam deflection and buckling.</p>
+          <ul class="tags"><li>Scientific computing</li><li>Deflection</li><li>Buckling</li></ul>
+          <a class="repo" data-link="beam">Beam Analyzer on GitHub</a>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="shot">Simulation screenshot</div>
+        <div>
+          <p class="status">Status to be added</p>
+          <h3>Molecular Dynamics</h3>
+          <p>A molecular dynamics simulation project. I contributed UI design, bug fixing and improvements to the core mechanics.</p>
+          <ul class="tags"><li>Simulation</li><li>UI design</li><li>Debugging</li></ul>
+          <a class="repo" data-link="md">Molecular Dynamics on GitHub</a>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="shot">TOOFAST! screenshot</div>
+        <div>
+          <p class="status">Upcoming</p>
+          <h3>TOOFAST!</h3>
+          <p>An upcoming Roblox game showcasing my Luau scripting.</p>
+          <ul class="tags"><li>Roblox</li><li>Luau</li><li>Game development</li></ul>
+          <a class="repo" data-link="toofast">TOOFAST! on GitHub</a>
+        </div>
+      </article>
+    </section>
+
+    <section id="skills" class="wrap split">
+      <h2>Skills and interests</h2>
+      <dl class="rows">
+        <div><dt>Programming</dt><dd>Python, basic C++ and JavaScript</dd></div>
+        <div><dt>Scientific computing</dt><dd>NumPy, Matplotlib</dd></div>
+        <div><dt>Tools</dt><dd>Git, GitHub, VS Code</dd></div>
+        <div><dt>Interests</dt><dd>Semiconductor materials, AI/ML, game development</dd></div>
+      </dl>
+    </section>
+
+    <section id="education" class="wrap split">
+      <h2>Education</h2>
+      <div class="glass">
+        <h3>Indian Institute of Technology Hyderabad</h3>
+        <p>Materials Science and Metallurgical Engineering (MSME), first year</p>
+      </div>
+    </section>
+
+    <section id="interests" class="wrap split">
+      <h2>Current interests</h2>
+      <ul class="rows">
+        <li>Semiconductor materials and optical characterization</li>
+        <li>AI/ML and local-first assistants</li>
+        <li>Scientific computing and simulation</li>
+        <li>Software and game development</li>
+      </ul>
+    </section>
+
+    <section id="contact" class="wrap contact">
+      <h2>Let’s talk</h2>
+      <p>Reach out about projects, collaboration or engineering ideas.</p>
+      <div class="actions">
+        <a class="btn primary" data-link="email">Email me</a>
+        <a class="btn" data-link="github">GitHub</a>
+        <a class="btn" data-link="linkedin">LinkedIn</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">© <span id="year">2026</span> Avi Gupta</footer>
+</body>
+</html>
