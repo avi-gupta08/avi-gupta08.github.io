@@ -1,12 +1,12 @@
 /* Edit your links here. Leave a value empty to show it as "coming soon". */
 const LINKS = {
-  github: "",      // "https://github.com/your-username"
-  linkedin: "",    // "https://www.linkedin.com/in/your-profile"
-  email: "",       // "mailto:you@example.com"
+  github: "https://github.com/avi-gupta08",      // "https://github.com/your-username"
+  linkedin: "https://www.linkedin.com/in/avigupta08",    // "https://www.linkedin.com/in/your-profile"
+  email: "avig.iit30@gmail.com",       // "mailto:you@example.com"
   kairo: "",
   spectragap: "",
-  beam: "",
-  md: "",
+  beam: "https://github.com/avi-gupta08/beam-deflection-analyzer",
+  md: "https://github.com/sudo-CuriousLad/MolecularDynamics",
   toofast: ""
 };
 
