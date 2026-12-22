@@ -1,13 +1,13 @@
 /* Edit your links here. Leave a value empty to show it as "coming soon". */
-const EMAIL = ""; // your address, e.g. "you@example.com"
+const EMAIL = "avig.iit30@gmail.com"; // your address, e.g. "you@example.com"
 
 const LINKS = {
-  github: "",      // "https://github.com/your-username"
-  linkedin: "",    // "https://www.linkedin.com/in/your-profile"
+  github: "https://github.com/avi-gupta08",      // "https://github.com/your-username"
+  linkedin: "https://www.linkedin.com/in/avigupta08/",    // "https://www.linkedin.com/in/your-profile"
   kairo: "",
   spectragap: "",
-  beam: "",
-  md: "",
+  beam: "https://beam-deflection-buckling-analyzer.netlify.app",
+  md: "https://github.com/sudo-CuriousLad/MolecularDynamics",
   toofast: ""
 };
 
