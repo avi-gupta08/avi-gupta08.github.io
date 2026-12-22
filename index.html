@@ -19,6 +19,7 @@
   <script src="script.js" defer></script>
 </head>
 <body>
+  <div id="progress" aria-hidden="true"></div>
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="nav">
@@ -52,24 +53,33 @@
 
     <section id="about" class="wrap split">
       <h2>About</h2>
-      <p class="big">I’m a first-year engineering student interested in semiconductor materials, AI/ML, scientific computing and software development. I like projects where code meets the physical world.</p>
+      <div class="big"><p>I’m Avi, a first-year MSME student at IIT Hyderabad, interested in semiconductor materials, AI/ML, scientific computing and software development.</p>
+        <p>I like learning by building. That includes KAIRO, a local-first AI assistant; tools that make beam bending and particle motion visible; and TOOFAST!, a Roblox game written in Luau.</p>
+        <p>On the materials side, I’m working on SpectraGap, a spectrometer project for studying semiconductor bandgaps.</p></div>
     </section>
 
     <section id="projects" class="wrap">
       <h2>Featured projects</h2>
+      <div class="filters" role="group" aria-label="Filter projects">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="software" aria-pressed="false">Software and AI</button>
+        <button type="button" data-filter="science" aria-pressed="false">Engineering and science</button>
+        <button type="button" data-filter="games" aria-pressed="false">Games</button>
+      </div>
+      <div class="grid">
 
-      <article class="project featured">
-        <div class="shot">KAIRO screenshot</div>
+      <article class="project featured" data-cat="software">
+        <button class="shot" type="button" aria-label="Enlarge: KAIRO assistant chat window"><img src="images/kairo.webp" alt="KAIRO assistant chat window" width="1800" height="716" loading="lazy"></button>
         <div>
           <p class="status live">In development</p>
           <h3>KAIRO</h3>
-          <p>A local-first multimodal personal AI assistant built in Python, with voice interaction, desktop automation, system monitoring, timers and an evolving local AI architecture.</p>
+          <p>A local-first multimodal personal AI assistant built in Python, with voice interaction, desktop automation, system monitoring, timers and an evolving local AI architecture. The interface includes a dashboard, tasks and notes.</p>
           <ul class="tags"><li>Python</li><li>Local AI</li><li>Voice</li><li>Automation</li></ul>
           <a class="repo" data-link="kairo">KAIRO on GitHub</a>
         </div>
       </article>
 
-      <article class="project">
+      <article class="project" data-cat="science">
         <div class="shot">SpectraGap screenshot</div>
         <div>
           <p class="status live">Ongoing project</p>
@@ -80,45 +90,46 @@
         </div>
       </article>
 
-      <article class="project">
-        <div class="shot">Beam analyzer screenshot</div>
+      <article class="project" data-cat="science">
+        <button class="shot" type="button" aria-label="Enlarge: Beam analyzer with 3D bending simulation"><img src="images/beam.webp" alt="Beam analyzer with 3D bending simulation" width="1800" height="633" loading="lazy"></button>
         <div>
           <p class="status">Status to be added</p>
           <h3>Beam Deflection Analyzer</h3>
-          <p>A scientific computing tool for analyzing beam deflection and buckling.</p>
+          <p>A scientific computing tool for analyzing beam deflection and column buckling, with configurable supports, materials and loads and a 3D bending view.</p>
           <ul class="tags"><li>Scientific computing</li><li>Deflection</li><li>Buckling</li></ul>
           <a class="repo" data-link="beam">Beam Analyzer on GitHub</a>
         </div>
       </article>
 
-      <article class="project">
-        <div class="shot">Simulation screenshot</div>
+      <article class="project" data-cat="science">
+        <button class="shot" type="button" aria-label="Enlarge: 3D particle simulation with energy monitor"><img src="images/molecular.webp" alt="3D particle simulation with energy monitor" width="1800" height="713" loading="lazy"></button>
         <div>
           <p class="status">Status to be added</p>
           <h3>Molecular Dynamics</h3>
-          <p>A molecular dynamics simulation project. I contributed UI design, bug fixing and improvements to the core mechanics.</p>
+          <p>A 3D particle simulation with adjustable interactions and a live energy monitor. I contributed UI design, bug fixing and improvements to the core mechanics.</p>
           <ul class="tags"><li>Simulation</li><li>UI design</li><li>Debugging</li></ul>
           <a class="repo" data-link="md">Molecular Dynamics on GitHub</a>
         </div>
       </article>
 
-      <article class="project">
-        <div class="shot">TOOFAST! screenshot</div>
+      <article class="project" data-cat="games">
+        <button class="shot" type="button" aria-label="Enlarge: TOOFAST! game thumbnail"><img src="images/toofast.webp" alt="TOOFAST! game thumbnail" width="1800" height="1013" loading="lazy"></button>
         <div>
           <p class="status">Upcoming</p>
           <h3>TOOFAST!</h3>
-          <p>An upcoming Roblox game showcasing my Luau scripting.</p>
+          <p>An upcoming Roblox speed game where each jump adds speed and pets help you along. It showcases my Luau scripting.</p>
           <ul class="tags"><li>Roblox</li><li>Luau</li><li>Game development</li></ul>
           <a class="repo" data-link="toofast">TOOFAST! on GitHub</a>
         </div>
       </article>
+      </div>
     </section>
 
     <section id="skills" class="wrap split">
       <h2>Skills and interests</h2>
       <dl class="rows">
         <div><dt>Programming</dt><dd>Python, basic C++ and JavaScript</dd></div>
-        <div><dt>Scientific computing</dt><dd>NumPy, Matplotlib</dd></div>
+        <div><dt>Scientific computing</dt><dd>NumPy, Matplotlib, SciPy, scikit-learn</dd></div>
         <div><dt>Tools</dt><dd>Git, GitHub, VS Code</dd></div>
         <div><dt>Interests</dt><dd>Semiconductor materials, AI/ML, game development</dd></div>
       </dl>
@@ -146,13 +157,15 @@
       <h2>Let’s talk</h2>
       <p>Reach out about projects, collaboration or engineering ideas.</p>
       <div class="actions">
-        <a class="btn primary" data-link="email">Email me</a>
+        <button class="btn primary" type="button" id="email-btn">Email me</button>
         <a class="btn" data-link="github">GitHub</a>
         <a class="btn" data-link="linkedin">LinkedIn</a>
       </div>
+      <p id="email-out" role="status"></p>
     </section>
   </main>
 
   <footer class="wrap">© <span id="year">2026</span> Avi Gupta</footer>
+  <dialog id="viewer" aria-label="Enlarged screenshot"><img alt=""><form method="dialog"><button class="btn">Close</button></form></dialog>
 </body>
 </html>

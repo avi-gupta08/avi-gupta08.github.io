@@ -1,12 +1,13 @@
 /* Edit your links here. Leave a value empty to show it as "coming soon". */
+const EMAIL = ""; // your address, e.g. "you@example.com"
+
 const LINKS = {
-  github: "https://github.com/avi-gupta08",      // "https://github.com/your-username"
-  linkedin: "https://www.linkedin.com/in/avigupta08",    // "https://www.linkedin.com/in/your-profile"
-  email: "avig.iit30@gmail.com",       // "mailto:you@example.com"
+  github: "",      // "https://github.com/your-username"
+  linkedin: "",    // "https://www.linkedin.com/in/your-profile"
   kairo: "",
   spectragap: "",
-  beam: "https://github.com/avi-gupta08/beam-deflection-analyzer",
-  md: "https://github.com/sudo-CuriousLad/MolecularDynamics",
+  beam: "",
+  md: "",
   toofast: ""
 };
 
@@ -109,3 +110,58 @@ if (!still) {
 }
 window.addEventListener("resize", build);
 build();
+
+/* Email: show the address and copy it, without opening a mail app */
+document.getElementById("email-btn").addEventListener("click", async () => {
+  const out = document.getElementById("email-out");
+  if (!EMAIL) { out.textContent = "Email address not added yet."; return; }
+  out.textContent = EMAIL;
+  try {
+    await navigator.clipboard.writeText(EMAIL);
+    out.textContent = EMAIL + " (copied)";
+  } catch { /* the address stays visible to copy by hand */ }
+});
+
+/* Project filters */
+const filters = document.querySelectorAll("[data-filter]");
+filters.forEach((button) => button.addEventListener("click", () => {
+  const pick = button.dataset.filter;
+  filters.forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+  document.querySelectorAll(".project").forEach((p) => {
+    p.hidden = pick !== "all" && p.dataset.cat !== pick;
+  });
+}));
+
+/* Screenshot viewer */
+const viewer = document.getElementById("viewer");
+document.querySelectorAll("button.shot").forEach((button) => button.addEventListener("click", () => {
+  const source = button.querySelector("img");
+  const big = viewer.querySelector("img");
+  big.src = source.src;
+  big.alt = source.alt;
+  viewer.showModal();
+}));
+viewer.addEventListener("click", (e) => { if (e.target === viewer) viewer.close(); });
+
+/* Spotlight follows the pointer over cards */
+document.querySelectorAll(".project, .glass").forEach((card) => {
+  card.addEventListener("pointermove", (e) => {
+    const box = card.getBoundingClientRect();
+    card.style.setProperty("--x", e.clientX - box.left + "px");
+    card.style.setProperty("--y", e.clientY - box.top + "px");
+  });
+});
+
+/* Scroll progress and current section in the menu */
+const navLinks = document.querySelectorAll("#links a");
+function onScroll() {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  document.getElementById("progress").style.transform = `scaleX(${max ? scrollY / max : 0})`;
+  let current = "";
+  document.querySelectorAll("main section[id]").forEach((sec) => {
+    if (sec.getBoundingClientRect().top < innerHeight * 0.4) current = sec.id;
+  });
+  navLinks.forEach((a) => a.toggleAttribute("aria-current", a.hash === "#" + current));
+}
+addEventListener("scroll", onScroll, { passive: true });
+onScroll();
